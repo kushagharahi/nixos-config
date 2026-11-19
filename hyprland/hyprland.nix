@@ -46,9 +46,9 @@
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      serif = ["Inter"];
-      sansSerif = ["Inter"];
-      monospace = ["JetBrainsMono Nerd Font"];
+      serif = ["Noto Serif" "Times New Roman" "DejaVu Serif"];
+      sansSerif = ["Inter" "Arial" "Noto Sans"];
+      monospace = ["JetBrainsMono Nerd Font" "Noto Sans Mono"];
     };
   };
 

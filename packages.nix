@@ -15,6 +15,8 @@ in {
       "steam-original"
       "steam-unwrapped"
       "steam-run"
+      "corefonts"
+      "vista-fonts"
     ];
 
   # List your packages here
@@ -33,7 +35,6 @@ in {
       # gui - non-free
       spotify
       discord
-      signal-desktop
 
       # cmd line
       kubectl

@@ -3,6 +3,7 @@
     enable = true;
     packages = [
       "org.mozilla.firefox"
+      "org.signal.Signal"
     ];
     update.auto = {
       enable = true;
@@ -13,6 +14,7 @@
         Context.filesystems = [
           "xdg-download"
           "~/Downloads"
+          "/nix/store:ro"
         ];
       };
     };

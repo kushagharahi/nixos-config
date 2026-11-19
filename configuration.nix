@@ -70,11 +70,31 @@
     packages = with pkgs; [
       inter
       nerd-fonts.jetbrains-mono
-      nerd-fonts.symbols-only # Great fallback for icons
+      nerd-fonts.symbols-only
+
+      # Web & System fonts
+      corefonts
+      vista-fonts
+      noto-fonts
+      noto-fonts-cjk-sans
+      noto-fonts-color-emoji
     ];
     fontconfig = {
+      enable = true;
+      antialias = true;
+      hinting = {
+        enable = true;
+        style = "slight"; # Crisp ClearType-style hinting
+      };
       subpixel = {
         rgba = "rgb";
+        lcdfilter = "default";
+      };
+      defaultFonts = {
+        sansSerif = ["Inter" "Arial" "Noto Sans"];
+        serif = ["Noto Serif" "Times New Roman" "DejaVu Serif"];
+        monospace = ["JetBrainsMono Nerd Font" "Noto Sans Mono"];
+        emoji = ["Noto Color Emoji"];
       };
     };
   };
