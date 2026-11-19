@@ -1,4 +1,4 @@
-{...}: {
+{config, ...}: {
   services.flatpak = {
     enable = true;
     packages = [
@@ -10,12 +10,16 @@
       onCalendar = "daily";
     };
     overrides.settings = {
+      global = {
+        Environment.TZ = config.time.timeZone;
+      };
       "org.mozilla.firefox" = {
         Context.filesystems = [
           "xdg-download"
           "~/Downloads"
           "/nix/store:ro"
         ];
+        Environment.TZ = config.time.timeZone;
       };
     };
   };
