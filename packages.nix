@@ -17,6 +17,7 @@ in {
       "steam-run"
       "corefonts"
       "vista-fonts"
+      "obsidian"
     ];
 
   # List your packages here
@@ -30,11 +31,10 @@ in {
       vlc
       remmina
       runelite
-      vesktop
 
       # gui - non-free
       spotify
-      discord
+      obsidian
 
       # cmd line
       kubectl

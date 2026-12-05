@@ -4,6 +4,7 @@
     packages = [
       "org.mozilla.firefox"
       "org.signal.Signal"
+      "dev.vencord.Vesktop"
     ];
     update.auto = {
       enable = true;
