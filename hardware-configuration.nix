@@ -43,4 +43,17 @@
   };
 
   services.xserver.videoDrivers = ["amdgpu"];
+
+  # AMD Zen 4 / RX 6800 XT (0x1002:0x73bf) compute & memory tuning:
+  # - transparent_hugepage=always: 2 MiB hugepages cut Zen 4 TLB misses (defrag stays 'madvise')
+  # - iommu=pt: IOMMU passthrough for host PCIe DMA (NVMe + amdgpu)
+  # - pp_power_profile_mode=5 (COMPUTE): prevents GFXCLK/FCLK sag between CPU MoE bursts
+  boot.kernelParams = [
+    "transparent_hugepage=always"
+    "iommu=pt"
+  ];
+
+  services.udev.extraRules = ''
+    ACTION=="add|change", SUBSYSTEM=="pci", DRIVER=="amdgpu", ATTR{vendor}=="0x1002", ATTR{device}=="0x73bf", ATTR{power_dpm_force_performance_level}="manual", ATTR{pp_power_profile_mode}="5"
+  '';
 }
