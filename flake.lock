@@ -40,16 +40,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1780902318,
-        "narHash": "sha256-QRNEc2HNqA1tZk/jW/MXDwXda58yNlkw86SCTjH1/1w=",
+        "lastModified": 1794818889,
+        "narHash": "sha256-ODf/QZAOrL8fHEpJmH7v0HEIbOKIqPqulOMvLrIEiSI=",
         "owner": "MalpenZibo",
         "repo": "ashell",
-        "rev": "79c0086582ed61a4a2c18c89ac36a3b774cf549f",
+        "rev": "b5302b1fa813e83036728fdfa782498041a8d545",
         "type": "github"
       },
       "original": {
         "owner": "MalpenZibo",
-        "ref": "0.9.0",
+        "ref": "0.12.1",
         "repo": "ashell",
         "type": "github"
       }

@@ -19,7 +19,7 @@
     hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
     #hyprland.inputs.nixpkgs.follows = "nixpkgs";
 
-    ashell.url = "github:MalpenZibo/ashell/0.9.0";
+    ashell.url = "github:MalpenZibo/ashell/0.12.1";
     #ashell.url = "path:/home/kusha/projects/ashell";
     catppuccin.url = "github:catppuccin/nix/release-26.11";
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
