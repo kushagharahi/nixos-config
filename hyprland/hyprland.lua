@@ -123,8 +123,23 @@ hl.bind(mod .. " + up", hl.dsp.focus({ direction = "u" }))
 hl.bind(mod .. " + down", hl.dsp.focus({ direction = "d" }))
 
 -- Window Snapping / Moving
-hl.bind(mod .. " + SHIFT + left", hl.dsp.window.move({ direction = "l" }))
-hl.bind(mod .. " + SHIFT + right", hl.dsp.window.move({ direction = "r" }))
+local function move_window_or_monitor(dir, target_mon)
+  return function()
+    local win = hl.get_active_window()
+    if not win then return end
+    local before = win.monitor
+
+    hl.dispatch(hl.dsp.window.move({ direction = dir }))
+
+    local after = hl.get_active_window()
+    if after and after.monitor == before and before.name ~= target_mon then
+      hl.dispatch(hl.dsp.window.move({ monitor = target_mon, follow = true }))
+    end
+  end
+end
+
+hl.bind(mod .. " + SHIFT + RIGHT", move_window_or_monitor("right", "DP-1"))
+hl.bind(mod .. " + SHIFT + LEFT", move_window_or_monitor("left", "DP-2"))
 hl.bind(mod .. " + SHIFT + up", hl.dsp.window.move({ direction = "u" }))
 hl.bind(mod .. " + SHIFT + down", hl.dsp.window.move({ direction = "d" }))
 
