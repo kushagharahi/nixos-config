@@ -42,7 +42,7 @@ in {
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
-    historyWidgetOptions = [
+    historyWidget.options = [
       "--exact"
       "--height=40%"
       "--layout=reverse"

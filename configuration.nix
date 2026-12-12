@@ -54,6 +54,7 @@
   # Enable login screen
   catppuccin = {
     enable = true;
+    autoEnable = true;
     flavor = "mocha";
     cursors = {
       enable = true;

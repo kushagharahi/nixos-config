@@ -11,6 +11,7 @@
   # Global Catppuccin Setting
   catppuccin = {
     enable = true;
+    autoEnable = true;
     flavor = "mocha";
     cursors = {
       enable = true;
@@ -53,6 +54,7 @@
   };
 
   home.pointerCursor = {
+    enable = true;
     size = 24;
     gtk.enable = true;
     x11.enable = true;
@@ -90,7 +92,7 @@
   programs.rofi = {
     enable = true;
     package = pkgs.rofi;
-    extraConfig = {
+    settings = {
       modi = "run,drun,window";
       icon-theme = "Oranchelo";
       show-icons = true;

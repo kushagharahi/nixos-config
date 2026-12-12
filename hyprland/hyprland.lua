@@ -66,7 +66,12 @@ for _, id in ipairs(dp2_workspaces) do
 end
 
 -- Special Workspace
-hl.workspace_rule({ workspace = "special:>_", on_created_empty = "kitty --class quake-terminal" })
+hl.on("workspace.created", function(ws)
+  if ws.name ~= "special:>_" then return end
+  if not ws.is_empty then return end
+
+  hl.exec_cmd("kitty --class quake-terminal")
+end)
 
 -- --- Autostart (Exec Once) ---
 -- Replaces old exec-once by firing on startup
@@ -86,12 +91,13 @@ end)
 hl.window_rule({
     match = {
         class = "^(quake-terminal)$",
-        workspace = "name:special:>_"
     },
     float = true,
     size = "(monitor_w*0.8) (monitor_h*0.4)",
     move = "(monitor_w*0.1) 0",
-    dim_around = true
+    dim_around = true,
+    fullscreen_state = "0 0",
+    suppress_event = "maximize",
 })
 
 -- --- Keybinds ---

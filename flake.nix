@@ -3,25 +3,25 @@
 
   inputs = {
     # This pulls the 26.05 version of Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # This pulls Home Manager
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.0.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     #hyprland.url = "git+file:///home/kusha/projects/Hyprland";
-    hyprland.url = "github:hyprwm/Hyprland/v0.55.2";
-    hyprland.inputs.nixpkgs.follows = "nixpkgs";
+    hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
+    #hyprland.inputs.nixpkgs.follows = "nixpkgs";
 
     ashell.url = "github:MalpenZibo/ashell/0.9.0";
     #ashell.url = "path:/home/kusha/projects/ashell";
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
+    catppuccin.url = "github:catppuccin/nix/release-26.11";
     nix-flatpak.url = "github:gmodena/nix-flatpak/v0.8.0";
   };
 
