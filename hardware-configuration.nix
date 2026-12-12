@@ -44,12 +44,12 @@
 
   services.xserver.videoDrivers = ["amdgpu"];
 
-  # AMD Zen 4 / RX 6800 XT (0x1002:0x73bf) compute & memory tuning:
-  # - transparent_hugepage=always: 2 MiB hugepages cut Zen 4 TLB misses (defrag stays 'madvise')
+  # AMD Zen 4 / RX 6800 XT (0x1002:0x73bf) compute & DMA tuning:
   # - iommu=pt: IOMMU passthrough for host PCIe DMA (NVMe + amdgpu)
   # - pp_power_profile_mode=5 (COMPUTE): prevents GFXCLK/FCLK sag between CPU MoE bursts
+  # (Keep kernel default transparent_hugepage=madvise: 'always' causes kcompactd/allocstall
+  # thrashing when 29 GiB of 32 GB RAM is filled with 4 KiB mmap model/Engram page cache.)
   boot.kernelParams = [
-    "transparent_hugepage=always"
     "iommu=pt"
   ];
 
