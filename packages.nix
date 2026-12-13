@@ -49,6 +49,9 @@ in {
       nixd # NIX LSP
       alejandra # NIX Code formatter
 
+      # gaming
+      r2modman
+
       # core (maybe this should be moved)
       gnomeExtensions.wireguard-vpn-extension
       (pkgs.symlinkJoin {
