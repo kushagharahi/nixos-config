@@ -127,7 +127,10 @@
   services.gvfs.enable = true; # For mounting USB drives/trash in file manager
   services.udisks2.enable = true; # Mounting other drives
 
-  services.earlyoom.enable = true; # don't let misbehaving services crash stuff
+  services.earlyoom = {
+    enable = true; # don't let misbehaving services crash stuff
+    extraArgs = ["--avoid" "^llama-server$"]; # never snipe llama-server during high-context RAM pressure
+  };
 
   # Configure keymap in X11
   services.xserver.xkb = {
