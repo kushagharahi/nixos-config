@@ -38,19 +38,13 @@ in {
     options = smbOptions;
   };
 
-  # Local NTFS storage drive
+  # Local ext4 storage drive
   fileSystems."/mnt/storage" = {
-    device = "/dev/disk/by-uuid/1892489E9248826C";
-    fsType = "ntfs3";
+    device = "/dev/disk/by-uuid/d450ac7e-82dd-4593-a5f8-18cfaa5e832f";
+    fsType = "ext4";
     options = [
       "nofail"
-      "uid=1000"
-      "gid=100"
-      "rw"
-      "user"
-      "exec" # Explicitly allow executing binaries (critical for Steam)
-      "umask=000" # Simplest way to give full access; or use dmask=000,fmask=000
-      #"windows_names" # Prevents creating files with names Windows doesn't like
+      "noatime"
     ];
   };
 }
