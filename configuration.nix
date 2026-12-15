@@ -11,6 +11,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./packages.nix
+    ./modules/hardware.nix
     ./modules/networking.nix
     ./modules/storage.nix
     ./modules/printing.nix
