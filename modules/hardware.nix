@@ -15,7 +15,7 @@
   # thrashing when 29 GiB of 32 GB RAM is filled with 4 KiB mmap model/Engram page cache.)
   boot.kernelParams = [
     "iommu=pt"
-    "amdgpu.ppfeaturemask=0xffffffff" #works fine for most people, though it enables all experimental PP bits rather than just OverDrive. If random GPU resets/hangs or high idle watts, 0xfffd7fff is the narrower OverDrive-only mask.
+    "amdgpu.ppfeaturemask=0xfff7ffff" # Kernel default (0xfff7bfff) + OverDrive (0x4000) for +12% power cap; keeps GFXOFF idle sleep enabled and avoids 0xffffffff's non-default PP_GFX_DCS_MASK
   ];
 
   # Linux AMDGPU Controller daemon + GUI (handles COMPUTE profile, power cap, MCLK on boot/resume)
@@ -34,6 +34,7 @@
         power_profile_mode_index = 5; # COMPUTE
         power_cap = 295.0; # +12% over 264 W stock (max 303 W)
         max_memory_clock = 1050; # +5% GDDR6 bandwidth (stock 1000 MHz, max 1075 MHz)
+        power_states.memory_clock = [3]; # Pin top MCLK P-state to prevent dual-monitor MCLK-switch flicker
       };
     };
   };
