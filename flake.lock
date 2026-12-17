@@ -40,18 +40,17 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1794818889,
-        "narHash": "sha256-ODf/QZAOrL8fHEpJmH7v0HEIbOKIqPqulOMvLrIEiSI=",
-        "owner": "MalpenZibo",
-        "repo": "ashell",
-        "rev": "b5302b1fa813e83036728fdfa782498041a8d545",
-        "type": "github"
+        "lastModified": 1797493157,
+        "narHash": "sha256-VH6ef8cX6JIpF8un9YMTm1970EYdUJkvGX9MZWseZsw=",
+        "ref": "refs/heads/main",
+        "rev": "79647d6ec24c13a5264b568db3a95136d06babe1",
+        "revCount": 2774,
+        "type": "git",
+        "url": "file:///home/kusha/projects/ashell"
       },
       "original": {
-        "owner": "MalpenZibo",
-        "ref": "0.12.1",
-        "repo": "ashell",
-        "type": "github"
+        "type": "git",
+        "url": "file:///home/kusha/projects/ashell"
       }
     },
     "catppuccin": {
