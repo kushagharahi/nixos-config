@@ -15,6 +15,7 @@
     ./modules/networking.nix
     ./modules/storage.nix
     ./modules/printing.nix
+    ./modules/updates.nix
     inputs.catppuccin.nixosModules.catppuccin
   ];
 
